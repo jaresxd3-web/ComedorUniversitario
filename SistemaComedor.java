@@ -7,16 +7,34 @@ import java.io.FileWriter;
 import java.io.FileReader;
 import java.io.IOException;
 
+/**
+ * Clase encargada de administrar el sistema de control del comedor
+ * universitario, incluyendo estudiantes y registros diarios de cupos.
+ *
+ * @author Jubal
+ * @version 1.0
+ */
 public class SistemaComedor {
 
     ArrayList<String> estudiantes = new ArrayList<>();
     ArrayList<String> consumos = new ArrayList<>();
 
+    /**
+     * Constructor de la clase.
+     * Carga los datos almacenados en los archivos de texto.
+     */
     public SistemaComedor() {
         cargarDatos();
     }
 
-    // REGISTRAR ESTUDIANTE
+    /**
+     * Registra un nuevo estudiante en el sistema.
+     * Evita que se registren estudiantes con códigos duplicados.
+     *
+     * @param codigo código de identificación del estudiante
+     * @param nombre nombre completo del estudiante
+     * @param carrera carrera profesional del estudiante
+     */
     public void registrarEstudiante(String codigo, String nombre, String carrera) {
 
         if (buscarEstudiante(codigo) != null) {
@@ -30,7 +48,9 @@ public class SistemaComedor {
         System.out.println("Estudiante registrado correctamente.");
     }
 
-    // MOSTRAR ESTUDIANTES
+    /**
+     * Muestra la lista de todos los estudiantes registrados.
+     */
     public void mostrarEstudiantes() {
 
         System.out.println("\n--- LISTA DE ESTUDIANTES ---");
@@ -45,7 +65,12 @@ public class SistemaComedor {
         }
     }
 
-    // BUSCAR ESTUDIANTE
+    /**
+     * Busca un estudiante utilizando su código de identificación.
+     *
+     * @param codigo código del estudiante que se desea buscar
+     * @return información del estudiante si existe, o null si no se encuentra
+     */
     public String buscarEstudiante(String codigo) {
 
         for (String estudiante : estudiantes) {
@@ -60,7 +85,14 @@ public class SistemaComedor {
         return null;
     }
 
-    // REGISTRAR CUPO
+    /**
+     * Registra el cupo diario de un estudiante.
+     * Comprueba que el estudiante exista y que no tenga otro cupo
+     * registrado para la misma fecha.
+     *
+     * @param codigo código de identificación del estudiante
+     * @param fecha fecha en la que se registra el cupo
+     */
     public void registrarCupo(String codigo, String fecha) {
 
         if (buscarEstudiante(codigo) == null) {
@@ -84,7 +116,13 @@ public class SistemaComedor {
         System.out.println("Cupo registrado correctamente.");
     }
 
-    // MOSTRAR CONTROL DE CUPOS
+    /**
+     * Muestra el control diario de cupos.
+     * Clasifica a los estudiantes según tengan o no cupo en la fecha indicada
+     * y presenta un resumen de las cantidades.
+     *
+     * @param fecha fecha que se desea consultar
+     */
     public void mostrarControlCupos(String fecha) {
 
         int conCupo = 0;
@@ -153,7 +191,13 @@ public class SistemaComedor {
         System.out.println("Sin cupo: " + sinCupo);
     }
 
-    // GUARDAR DATOS
+    /**
+     * Guarda una lista de registros en un archivo de texto.
+     * Si el archivo ya existe, actualiza su contenido.
+     *
+     * @param nombreArchivo nombre del archivo donde se guardarán los datos
+     * @param lista lista de registros que se desea almacenar
+     */
     public void guardarDatos(String nombreArchivo, ArrayList<String> lista) {
 
         File carpeta = new File("datos");
@@ -170,7 +214,12 @@ public class SistemaComedor {
         }
     }
 
-    // LEER ARCHIVOS
+    /**
+     * Lee los registros almacenados en un archivo de texto.
+     *
+     * @param nombreArchivo nombre del archivo que se desea leer
+     * @return lista con los registros encontrados en el archivo
+     */
     public ArrayList<String> leerArchivo(String nombreArchivo) {
 
         ArrayList<String> lista = new ArrayList<>();
@@ -211,13 +260,15 @@ public class SistemaComedor {
         return lista;
     }
 
-    // CARGAR DATOS
+    /**
+     * Carga los estudiantes y los registros de cupos desde los archivos.
+     * También adapta los registros antiguos de consumos al formato actual.
+     */
     public void cargarDatos() {
 
         estudiantes = leerArchivo("estudiantes.txt");
         consumos = leerArchivo("consumos.txt");
 
-        // Adaptar registros antiguos
         for (int i = 0; i < consumos.size(); i++) {
 
             String[] datos = consumos.get(i).split(";");
