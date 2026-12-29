@@ -59,4 +59,4 @@ La documentación técnica fue generada mediante JavaDoc y contiene información
 
 **Jubal Fares Gabriel Quispe Dueñas**
 
-Proyecto Comedor Universitaro.
+Proyecto Comedor Universitario.
